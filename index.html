@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- 성경 메모앱의 화면 뼈대(위쪽 줄, 성경 쪽 보는 곳, 오른쪽 색 칸과 도구) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c3faa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="성경메모">
+<title>성경 메모</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" hidden>
+  <header id="top">
+    <button id="btnOutline" class="tb">≡ 책·장</button>
+    <div id="where">성경 메모</div>
+    <button id="btnUndo" class="tb">↶ 되돌리기</button>
+    <button id="btnMenu" class="tb">⋯ 더 보기</button>
+  </header>
+  <main id="body">
+    <div id="view"><div id="pages"></div></div>
+    <aside id="rail">
+      <div id="setLabel">펜 색</div>
+      <div id="slots"></div>
+      <div id="meaning"></div>
+      <hr>
+      <button class="tool" data-tool="text">가 글자 칠하기</button>
+      <button class="tool" data-tool="pen">✎ 펜</button>
+      <button class="tool" data-tool="hl">▌ 형광펜</button>
+      <button class="tool" data-tool="erase">지우개</button>
+      <label id="wLabel" for="wRange">굵기 <span id="wVal"></span></label>
+      <input id="wRange" type="range" min="0.5" max="4" step="0.1" value="1.2">
+    </aside>
+  </main>
+</div>
+
+<div id="welcome" hidden>
+  <h1>성경 메모</h1>
+  <p>빈칸 있는 성경 파일을 한 번 고르시면, 이 기기 안에 간직됩니다.</p>
+  <button id="btnPick" class="big">성경 파일 고르기</button>
+  <p class="small">이 기기 안에만 간직됩니다. 어디에도 올리지 않습니다.</p>
+  <button id="btnWelcomeImport" class="tb">보관 파일에서 되살리기</button>
+  <button id="btnWelcomeGuide" class="tb">첫 화면에 놓는 법</button>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="busy" hidden>성경을 여는 중입니다.</div>
+<dialog id="dlg"></dialog>
+<input id="filePdf" type="file" accept="application/pdf,.pdf" hidden>
+<input id="fileJson" type="file" accept="application/json,.json" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>

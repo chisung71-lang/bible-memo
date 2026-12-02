@@ -1,0 +1,55 @@
+/* 성경 메모앱의 모양(위쪽 줄, 성경 쪽 겹, 오른쪽 색 칸과 도구, 안내 창) */
+:root{--bg:#f4f1ea;--bar:#fff;--line:#cfc9bb;--btn:#e9e4d8;--ink:#1b1b1f;--sub:#4f4a3f;--sel:#222;--rail:112px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#2b2b2b;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+button{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:8px;min-height:48px;min-width:48px;padding:0 12px;cursor:pointer}
+button:active{filter:brightness(.88)}
+#app{display:flex;flex-direction:column;height:100%;background:var(--bg)}
+#top{display:flex;align-items:center;gap:8px;height:60px;padding:6px 10px;background:var(--bar);border-bottom:1px solid var(--line);flex:none}
+#where{flex:1;text-align:center;font-weight:700;font-size:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tb{font-size:17px}
+#body{flex:1;display:flex;min-height:0}
+#view{flex:1;position:relative;overflow:auto;touch-action:none;background:#d9d3c4;-webkit-overflow-scrolling:auto}
+#pages{position:relative}
+.pg{position:absolute;background:#fff;isolation:isolate;box-shadow:0 0 0 1px #bdb6a6}
+.pg canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.pg .tint{opacity:.45;mix-blend-mode:multiply}
+.pg .hl{opacity:.4;mix-blend-mode:multiply}
+.pg .links{position:absolute;inset:0}
+.pg .links a{position:absolute;display:block}
+#rail{width:var(--rail);flex:none;background:var(--bar);border-left:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+#setLabel{font-size:14px;color:var(--sub);text-align:center}
+#slots{display:grid;grid-template-columns:repeat(2,48px);gap:2px;justify-content:center}
+.slot{width:48px;height:48px;padding:0;background:none;border:0;display:flex;align-items:center;justify-content:center}
+.slot i{display:block;width:34px;height:34px;border-radius:50%;border:1px solid #555}
+.slot.on i{border:4px solid var(--sel)}
+#meaning{min-height:34px;font-size:13px;color:var(--sub);text-align:center;word-break:keep-all}
+#rail hr{width:100%;border:0;border-top:1px solid var(--line);margin:2px 0}
+.tool{font-size:15px;width:100%;padding:0 4px}
+.tool.on{background:#fff;border:3px solid var(--sel);font-weight:700}
+#wLabel{font-size:14px;color:var(--sub);text-align:center}
+#wRange{width:100%;height:48px;margin:0}
+#wRange:disabled{opacity:.35}
+#welcome{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+#welcome h1{margin:0;font-size:34px}
+#welcome p{margin:0;font-size:19px;max-width:520px;line-height:1.5}
+#welcome .small{font-size:16px;color:var(--sub)}
+.big{font-size:24px;min-height:72px;padding:0 36px;background:#ffd54a;border:2px solid #222;font-weight:700}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:10px;font-size:17px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:50;max-width:80vw;text-align:center}
+#toast.show{opacity:1}
+#busy{position:fixed;inset:0;background:rgba(244,241,234,.92);display:flex;align-items:center;justify-content:center;font-size:22px;z-index:40}
+dialog{border:2px solid #222;border-radius:14px;padding:18px;max-width:min(680px,94vw);max-height:90vh;overflow:auto;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0 0 10px;font-size:22px}
+dialog p,dialog li{font-size:18px;line-height:1.55;margin:6px 0}
+dialog .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:flex-end}
+dialog .list{display:flex;flex-direction:column;gap:8px}
+dialog .list button{text-align:left;font-size:19px;min-height:56px}
+dialog .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+dialog .grid button{font-size:17px;padding:0 4px}
+dialog input[type=text],dialog input[type=number]{font:inherit;font-size:20px;min-height:48px;width:100%;padding:0 10px;border:2px solid #777;border-radius:8px}
+dialog input[type=color]{width:96px;height:56px;padding:0;border:2px solid #777;border-radius:8px;background:none}
+.primary{background:#ffd54a;border:2px solid #222;font-weight:700}
+.pg .links{pointer-events:none}
+.pg .links a{pointer-events:auto}
